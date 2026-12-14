@@ -15,5 +15,12 @@ Use this log during the workshop to show students how to build and refine an **A
 
 ---
 
+## Step 3: 45-Second Cooldown Timer
+- **Change Requested:** *"Put a timer of 45 seconds as Pollinations resets after 45 seconds."*
+- **What Changed:**
+  - Added `startCooldown(45)` in `script.js` to disable the Generate button and show a live `Wait 45s` countdown after each generation.
+
+---
+
 ## Next Changes (Live in Class)
 *(Log each prompt/change here as you build it—e.g., aspect ratio selector, style presets, download image button, or loading spinner.)*
