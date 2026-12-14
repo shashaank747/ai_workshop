@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CipherLab — Cryptography Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>CipherLab</h1>
+      <p>Interactive Cryptography &amp; Encoding Playground (100% Client-Side)</p>
+    </header>
+
+    <section class="card">
+      <div class="controls-row">
+        <label>
+          Method:
+          <select id="methodSelect">
+            <option value="caesar">Caesar Cipher</option>
+            <option value="base64">Base64 Encode / Decode</option>
+            <option value="sha256">SHA-256 Hash (One-Way)</option>
+          </select>
+        </label>
+
+        <label id="shiftWrap">
+          Shift: <strong id="shiftVal">3</strong>
+          <input id="shiftRange" type="range" min="1" max="25" value="3" />
+        </label>
+      </div>
+
+      <textarea id="inputText" rows="4" placeholder="Type your secret message here..."></textarea>
+
+      <div class="btn-row">
+        <button id="encryptBtn" class="btn primary">Encrypt / Encode</button>
+        <button id="decryptBtn" class="btn secondary">Decrypt / Decode</button>
+        <button id="copyBtn" class="btn ghost">Copy Output</button>
+      </div>
+
+      <textarea id="outputText" rows="4" readonly placeholder="Result will appear here..."></textarea>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

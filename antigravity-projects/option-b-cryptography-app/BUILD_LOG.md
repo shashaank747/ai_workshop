@@ -4,9 +4,14 @@ Use this log during the workshop to show students how to build and refine a **Cr
 
 ---
 
-## Step 1: Initial Idea — Cipher Tool
-- **Prompt / Idea:** Build a pure HTML/CSS/JS Cryptography / Cipher App (Caesar Cipher, Base64, or interactive Encrypt/Decrypt tool).
-- **Status:** Folder created (`option-b-cryptography-app/`), ready for live build.
+## Step 1: Initial Build — CipherLab
+- **Prompt / Idea:** Build a pure HTML/CSS/JS Cryptography / Cipher App with Caesar Cipher, Base64 Encode/Decode, and SHA-256 Hashing.
+- **What Was Built:** `index.html`, `style.css`, and `script.js` (100% client-side using Web Crypto API).
+
+---
+
+## Step 2: Interactive Controls & Copy Button
+- **What Changed:** Added a live **Shift slider (1–25)** for Caesar Cipher, automatic **Decrypt disable** for one-way SHA-256, and a **Copy Output** button.
 
 ---
 

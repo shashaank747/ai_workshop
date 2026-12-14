@@ -91,5 +91,51 @@ Use this log during the workshop to show students how an app is built **iterativ
 
 ---
 
+## Step 8: Random Middle Trees & Auto-Detour
+- **Change Requested:** *"Add some trees in middle in random places of playground; when snake is in the line of a tree, it automatically goes around the tree and follows the same path."*
+- **What Changed:**
+  - Added `spawnMiddleTrees()` in `script.js` to place 6 random cloud-shaped trees in the middle of the playground (avoiding the start area and apples).
+  - Added auto-detour logic in `step()` so if the snake's next cell is a middle tree, it automatically sidesteps around it and continues on its path.
+
+---
+
+## Step 9: Realistic Snake Head & Tapered Body
+- **Change Requested:** *"Make head of snake and make the snake realistic."*
+- **What Changed:**
+  - Updated `draw()` in `script.js` to render a realistic rounded snake head with directional eyes, pupils, and a forked red tongue.
+  - Replaced blocky squares with smooth, alternating-scale circular segments that taper down toward the tail.
+
+---
+
+## Step 10: 3D Isometric View
+- **Change Requested:** *"Turn this 2D game into 3D and keep 2D isometric view."*
+- **What Changed:**
+  - Added `toIso(gx, gy)` isometric projection in `script.js` with a 3D grass slab (shaded left/right depth edges).
+  - Rendered 3D-shaded apples, cloud-shaped trees, bushes, and tapered snake segments with drop shadows, depth-sorted in painter's order (`x + y`).
+
+---
+
+## Step 11: Full-Screen Non-Scrollable Layout
+- **Change Requested:** *"Make it full screen but not scrollable screen."*
+- **What Changed:**
+  - Set `.game-wrapper` to `100vw × 100vh` and `.canvas-container` to `flex: 1; min-height: 0;` in `style.css` so the game fills the entire screen with zero scrolling.
+
+---
+
+## Step 12: Remove Bottom Arrows & Scale Grass Block to Full Screen
+- **Change Requested:** *"Remove those arrows that are on the bottom and make that grass block full screen (not scrollable)."*
+- **What Changed:**
+  - Removed the `.dpad` arrow buttons from `index.html`.
+  - Added `resizeCanvas()` in `script.js` so `TILE_W`, `TILE_H`, `ORIGIN_X`, and `ORIGIN_Y` dynamically scale the 3D isometric grass block to fill the entire viewport.
+
+---
+
+## Step 13: Switch Back to Standard 2D Horizontal View
+- **Change Requested:** *"Don't make it 2D isometric; make it 2D horizontal so arrow keys aren't confusing."*
+- **What Changed:**
+  - Replaced isometric projection with a full-screen 2D horizontal grid (`COLS × ROWS` scaled to the viewport) in `script.js` so `Up / Down / Left / Right` arrow keys match the screen directly.
+
+---
+
 ## Next Changes (Live in Class)
 *(Add any new tweaks you want to demo live—e.g., speed-up per apple, obstacles, sound effects, or theme toggle!)*

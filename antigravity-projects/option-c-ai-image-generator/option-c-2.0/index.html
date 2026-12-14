@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelForge 2.0 — Gemini Voice &amp; Image AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>PixelForge 2.0</h1>
+      <p>Gemini API Speech-to-Text + Gemini API Image Generation</p>
+    </header>
+
+    <section class="card">
+      <div class="key-row">
+        <input id="apiKeyInput" type="password" placeholder="Paste your free Gemini API key (saved in localStorage)" />
+        <button id="saveKeyBtn" class="btn ghost">Save Key</button>
+      </div>
+
+      <div class="prompt-wrap">
+        <textarea id="promptInput" rows="3" placeholder="Type or record your image prompt..."></textarea>
+        <button id="micBtn" class="btn mic">Record Voice</button>
+      </div>
+
+      <div class="controls-row">
+        <span id="status" class="status">Ready.</span>
+        <button id="genBtn" class="btn primary">Generate Image</button>
+      </div>
+
+      <div class="preview-box">
+        <img id="resultImg" alt="Generated Gemini image will appear here" class="hidden" />
+      </div>
+
+      <a id="downloadLink" class="btn secondary hidden" download="gemini-image.png">Download Image</a>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -9,9 +9,9 @@ const overlayTitle = document.getElementById("overlayTitle");
 const overlayMsg = document.getElementById("overlayMsg");
 const startBtn = document.getElementById("startBtn");
 
-const GRID = 20;
-const COLS = canvas.width / GRID;
-const ROWS = canvas.height / GRID;
+const GRID = 22;
+let COLS = 36;
+let ROWS = 20;
 
 let bestScore = Number(localStorage.getItem("neon_snake_best") || 0);
 bestEl.textContent = bestScore;
@@ -19,7 +19,7 @@ bestEl.textContent = bestScore;
 let snake = [];
 let dir = { x: 1, y: 0 };
 let nextDir = { x: 1, y: 0 };
-let apple = { x: 14, y: 10 };
+let apple = { x: 14, y: 8 };
 let middleTrees = [];
 let score = 0;
 let timer = null;
@@ -31,8 +31,16 @@ const SEASONS = {
   spring: { bg: "#1e5631", tuft: "#2e7d32", treeOuter: "#14532d", treeInner: "#22c55e" },
   summer: { bg: "#3f6212", tuft: "#65a30d", treeOuter: "#166534", treeInner: "#4ade80" },
   autumn: { bg: "#78350f", tuft: "#b45309", treeOuter: "#9a3412", treeInner: "#f97316" },
-  winter: { bg: "#cbd5e1", tuft: "#94a3b8", treeOuter: "#334155", treeInner: "#e2e8f0" }
+  winter: { bg: "#cbd5e1", tuft: "#94a3b8", treeOuter: "#334155", treeInner: "#f8fafc" }
 };
+
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = Math.max(320, Math.floor(rect.width));
+  canvas.height = Math.max(240, Math.floor(rect.height));
+  COLS = Math.floor(canvas.width / GRID);
+  ROWS = Math.floor(canvas.height / GRID);
+}
 
 function isMiddleTree(x, y) {
   return middleTrees.some((t) => t.x === x && t.y === y);
@@ -40,13 +48,12 @@ function isMiddleTree(x, y) {
 
 function spawnMiddleTrees() {
   middleTrees = [];
-  const count = 6;
-  while (middleTrees.length < count) {
+  while (middleTrees.length < 6) {
     const pos = {
-      x: 3 + Math.floor(Math.random() * (COLS - 6)),
-      y: 3 + Math.floor(Math.random() * (ROWS - 6))
+      x: 3 + Math.floor(Math.random() * Math.max(1, COLS - 6)),
+      y: 3 + Math.floor(Math.random() * Math.max(1, ROWS - 6))
     };
-    const nearStart = Math.abs(pos.x - 8) <= 3 && Math.abs(pos.y - 10) <= 2;
+    const nearStart = Math.abs(pos.x - Math.floor(COLS / 4)) <= 3 && Math.abs(pos.y - Math.floor(ROWS / 2)) <= 2;
     if (!nearStart && !isMiddleTree(pos.x, pos.y)) {
       middleTrees.push(pos);
     }
@@ -57,18 +64,20 @@ function spawnApple() {
   let pos;
   do {
     pos = {
-      x: Math.floor(Math.random() * COLS),
-      y: Math.floor(Math.random() * ROWS)
+      x: 1 + Math.floor(Math.random() * Math.max(1, COLS - 2)),
+      y: 1 + Math.floor(Math.random() * Math.max(1, ROWS - 2))
     };
   } while (snake.some((s) => s.x === pos.x && s.y === pos.y) || isMiddleTree(pos.x, pos.y));
   apple = pos;
 }
 
 function resetGame() {
+  const sx = Math.max(4, Math.floor(COLS / 4));
+  const sy = Math.max(3, Math.floor(ROWS / 2));
   snake = [
-    { x: 8, y: 10 },
-    { x: 7, y: 10 },
-    { x: 6, y: 10 }
+    { x: sx, y: sy },
+    { x: sx - 1, y: sy },
+    { x: sx - 2, y: sy }
   ];
   dir = { x: 1, y: 0 };
   nextDir = { x: 1, y: 0 };
@@ -79,17 +88,34 @@ function resetGame() {
   spawnApple();
 }
 
+function drawCloudTree(cx, cy, s) {
+  ctx.fillStyle = "#5c4033";
+  ctx.fillRect(cx - 2, cy + 4, 4, 7);
+  ctx.fillStyle = s.treeOuter;
+  ctx.beginPath();
+  ctx.arc(cx - 6, cy + 1, 5.5, 0, Math.PI * 2);
+  ctx.arc(cx + 6, cy + 1, 5.5, 0, Math.PI * 2);
+  ctx.arc(cx - 3, cy - 4, 6, 0, Math.PI * 2);
+  ctx.arc(cx + 3, cy - 4, 6, 0, Math.PI * 2);
+  ctx.arc(cx, cy + 2, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = s.treeInner;
+  ctx.beginPath();
+  ctx.arc(cx - 2, cy - 3, 4.5, 0, Math.PI * 2);
+  ctx.arc(cx + 3, cy - 2, 4, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 function draw() {
   const s = SEASONS[currentSeason];
-  // Season ground background
   ctx.fillStyle = s.bg;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Subtle grass/ground tufts
+  // Grass tufts
   ctx.strokeStyle = s.tuft;
   ctx.lineWidth = 1.5;
-  for (let gx = 15; gx < canvas.width; gx += 35) {
-    for (let gy = 15; gy < canvas.height; gy += 35) {
+  for (let gx = 18; gx < canvas.width; gx += 38) {
+    for (let gy = 18; gy < canvas.height; gy += 38) {
       ctx.beginPath();
       ctx.moveTo(gx, gy);
       ctx.lineTo(gx - 3, gy - 6);
@@ -99,7 +125,7 @@ function draw() {
     }
   }
 
-  // Realistic trees and bushes around borders
+  // Border cloud-shaped trees and bushes
   const borderItems = [];
   for (let i = 20; i < canvas.width; i += 44) {
     borderItems.push({ x: i, y: 12, isTree: i % 88 === 20 });
@@ -111,25 +137,8 @@ function draw() {
   }
   borderItems.forEach((item) => {
     if (item.isTree) {
-      // Trunk
-      ctx.fillStyle = "#5c4033";
-      ctx.fillRect(item.x - 2, item.y + 4, 4, 7);
-      // Cloud-shaped leafy canopy
-      ctx.fillStyle = s.treeOuter;
-      ctx.beginPath();
-      ctx.arc(item.x - 6, item.y + 1, 5.5, 0, Math.PI * 2);
-      ctx.arc(item.x + 6, item.y + 1, 5.5, 0, Math.PI * 2);
-      ctx.arc(item.x - 3, item.y - 4, 6, 0, Math.PI * 2);
-      ctx.arc(item.x + 3, item.y - 4, 6, 0, Math.PI * 2);
-      ctx.arc(item.x, item.y + 2, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = s.treeInner;
-      ctx.beginPath();
-      ctx.arc(item.x - 2, item.y - 3, 4.5, 0, Math.PI * 2);
-      ctx.arc(item.x + 3, item.y - 2, 4, 0, Math.PI * 2);
-      ctx.fill();
+      drawCloudTree(item.x, item.y, s);
     } else {
-      // Bush
       ctx.fillStyle = s.treeOuter;
       ctx.beginPath();
       ctx.arc(item.x - 4, item.y + 1, 5, 0, Math.PI * 2);
@@ -145,23 +154,7 @@ function draw() {
 
   // Middle random cloud-shaped trees
   middleTrees.forEach((t) => {
-    const cx = t.x * GRID + GRID / 2;
-    const cy = t.y * GRID + GRID / 2;
-    ctx.fillStyle = "#5c4033";
-    ctx.fillRect(cx - 2, cy + 4, 4, 7);
-    ctx.fillStyle = s.treeOuter;
-    ctx.beginPath();
-    ctx.arc(cx - 6, cy + 1, 5.5, 0, Math.PI * 2);
-    ctx.arc(cx + 6, cy + 1, 5.5, 0, Math.PI * 2);
-    ctx.arc(cx - 3, cy - 4, 6, 0, Math.PI * 2);
-    ctx.arc(cx + 3, cy - 4, 6, 0, Math.PI * 2);
-    ctx.arc(cx, cy + 2, 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = s.treeInner;
-    ctx.beginPath();
-    ctx.arc(cx - 2, cy - 3, 4.5, 0, Math.PI * 2);
-    ctx.arc(cx + 3, cy - 2, 4, 0, Math.PI * 2);
-    ctx.fill();
+    drawCloudTree(t.x * GRID + GRID / 2, t.y * GRID + GRID / 2, s);
   });
 
   // Apple
@@ -170,15 +163,14 @@ function draw() {
   ctx.arc(apple.x * GRID + GRID / 2, apple.y * GRID + GRID / 2, GRID / 2 - 2, 0, Math.PI * 2);
   ctx.fill();
 
-  // Realistic snake (draw tail-to-head so head sits on top)
+  // Realistic snake (tail-to-head)
   for (let idx = snake.length - 1; idx >= 0; idx--) {
     const seg = snake[idx];
     const cx = seg.x * GRID + GRID / 2;
     const cy = seg.y * GRID + GRID / 2;
-    const t = idx / Math.max(snake.length - 1, 1); // 0 at head, 1 at tail
+    const t = idx / Math.max(snake.length - 1, 1);
 
     if (idx === 0) {
-      // Forked red tongue
       ctx.strokeStyle = "#ef4444";
       ctx.lineWidth = 1.6;
       const tx = cx + dir.x * (GRID * 0.55);
@@ -191,13 +183,11 @@ function draw() {
       ctx.lineTo(tx + (dir.y !== 0 ? 3 : dir.x * 3), ty + (dir.x !== 0 ? 3 : dir.y * 3));
       ctx.stroke();
 
-      // Realistic rounded head
       ctx.fillStyle = snakeHeadColor;
       ctx.beginPath();
       ctx.arc(cx, cy, GRID * 0.48, 0, Math.PI * 2);
       ctx.fill();
 
-      // Eyes
       const ex1 = cx + dir.x * 3 - dir.y * 4;
       const ey1 = cy + dir.y * 3 + dir.x * 4;
       const ex2 = cx + dir.x * 3 + dir.y * 4;
@@ -213,7 +203,6 @@ function draw() {
       ctx.arc(ex2 + dir.x * 0.8, ey2 + dir.y * 0.8, 1.4, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Tapered body segments
       const radius = GRID * (0.44 - t * 0.22);
       ctx.fillStyle = idx % 2 === 0 ? snakeBodyColor : snakeHeadColor;
       ctx.beginPath();
@@ -244,7 +233,6 @@ function step() {
     y: (snake[0].y + dir.y + ROWS) % ROWS
   };
 
-  // Auto-detour around middle trees
   if (isMiddleTree(head.x, head.y)) {
     const perp1 = { x: -dir.y, y: dir.x };
     const perp2 = { x: dir.y, y: -dir.x };
@@ -257,7 +245,6 @@ function step() {
     }
   }
 
-  // Self collision only (borderless wrap-around)
   if (snake.some((s) => s.x === head.x && s.y === head.y)) {
     gameOver();
     return;
@@ -278,21 +265,12 @@ function step() {
 }
 
 function setDirection(x, y) {
-  if (x === -dir.x && y === -dir.y) return; // prevent 180-degree reversal
+  if (x === -dir.x && y === -dir.y) return;
   nextDir = { x, y };
 }
 
 startBtn.addEventListener("click", () => {
-  document.querySelectorAll(".season-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".season-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentSeason = btn.dataset.season;
-    draw();
-  });
-});
-
-resetGame();
+  resetGame();
   overlay.classList.add("hidden");
   draw();
   if (timer) clearInterval(timer);
@@ -306,11 +284,6 @@ window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft" || k === "a") { e.preventDefault(); setDirection(-1, 0); }
   if (e.key === "ArrowRight" || k === "d") { e.preventDefault(); setDirection(1, 0); }
 });
-
-document.getElementById("upBtn").addEventListener("click", () => setDirection(0, -1));
-document.getElementById("downBtn").addEventListener("click", () => setDirection(0, 1));
-document.getElementById("leftBtn").addEventListener("click", () => setDirection(-1, 0));
-document.getElementById("rightBtn").addEventListener("click", () => setDirection(1, 0));
 
 document.querySelectorAll(".color-dot").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -331,5 +304,11 @@ document.querySelectorAll(".season-btn").forEach((btn) => {
   });
 });
 
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  draw();
+});
+
+resizeCanvas();
 resetGame();
 draw();

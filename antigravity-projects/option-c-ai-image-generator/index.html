@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelForge — Free AI Image Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>PixelForge AI</h1>
+      <p>Free AI Image Generator (No API Key Required &bull; Powered by Pollinations.ai)</p>
+    </header>
+
+    <section class="card">
+      <textarea id="promptInput" rows="3" placeholder="Describe the image you want (e.g., cyberpunk college campus at sunset, neon lights)..."></textarea>
+
+      <div class="controls-row">
+        <label>
+          Style:
+          <select id="styleSelect">
+            <option value="">Default</option>
+            <option value=", digital art, vibrant colors">Digital Art</option>
+            <option value=", photorealistic, 8k, cinematic lighting">Photorealistic</option>
+            <option value=", anime style, studio quality">Anime</option>
+            <option value=", minimalist flat vector illustration">Minimalist Vector</option>
+          </select>
+        </label>
+
+        <label>
+          Aspect Ratio:
+          <select id="ratioSelect">
+            <option value="1024x1024">1:1 Square</option>
+            <option value="1280x720">16:9 Wide</option>
+            <option value="720x1280">9:16 Vertical</option>
+          </select>
+        </label>
+
+        <button id="genBtn" class="btn primary">Generate Image</button>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <div class="preview-box">
+        <img id="resultImg" alt="Generated AI art will appear here" class="hidden" />
+      </div>
+
+      <a id="downloadLink" class="btn secondary hidden" download="ai-generated.png" target="_blank">Download Image</a>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
