@@ -96,16 +96,13 @@ function gameOver() {
 
 function step() {
   dir = nextDir;
-  const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+  const head = {
+    x: (snake[0].x + dir.x + CELLS) % CELLS,
+    y: (snake[0].y + dir.y + CELLS) % CELLS
+  };
 
-  // Wall or self collision
-  if (
-    head.x < 0 ||
-    head.x >= CELLS ||
-    head.y < 0 ||
-    head.y >= CELLS ||
-    snake.some((s) => s.x === head.x && s.y === head.y)
-  ) {
+  // Self collision only (borderless wrap-around)
+  if (snake.some((s) => s.x === head.x && s.y === head.y)) {
     gameOver();
     return;
   }
