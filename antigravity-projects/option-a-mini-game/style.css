@@ -21,7 +21,7 @@ body {
   align-items: center;
   gap: 12px;
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
 }
 
 .hud {
@@ -49,7 +49,7 @@ body {
 .hud-box .value {
   font-size: 18px;
   font-weight: 700;
-  color: #38bdf8;
+  color: #22c55e;
 }
 
 .canvas-container {
@@ -62,13 +62,13 @@ body {
 
 canvas {
   display: block;
-  background: #1e293b;
+  background: #0f172a;
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(2, 6, 23, 0.85);
+  background: rgba(2, 6, 23, 0.86);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -85,7 +85,7 @@ canvas {
 .overlay h1 {
   font-size: 32px;
   letter-spacing: 2px;
-  color: #facc15;
+  color: #22c55e;
 }
 
 .overlay p {
@@ -95,7 +95,7 @@ canvas {
 }
 
 .btn {
-  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  background: linear-gradient(135deg, #16a34a, #06b6d4);
   color: #fff;
   border: none;
   padding: 12px 28px;
@@ -110,15 +110,21 @@ canvas {
   transform: scale(1.05);
 }
 
-.touch-controls {
+.dpad {
   display: flex;
-  gap: 10px;
-  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dpad-row {
+  display: flex;
+  gap: 6px;
 }
 
 .ctrl-btn {
-  flex: 1;
-  padding: 12px;
+  width: 60px;
+  height: 46px;
   font-size: 18px;
   font-weight: 700;
   border-radius: 10px;
@@ -129,12 +135,6 @@ canvas {
   user-select: none;
 }
 
-.ctrl-btn.boost {
-  background: #b91c1c;
-  border-color: #ef4444;
-  font-size: 14px;
-}
-
 .ctrl-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }

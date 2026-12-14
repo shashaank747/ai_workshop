@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Turbo Dash — Racecar Game</title>
+  <title>Neon Snake — Mini-Game</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,8 +14,8 @@
         <span id="score" class="value">0</span>
       </div>
       <div class="hud-box">
-        <span class="label">SPEED</span>
-        <span id="speed" class="value">60 km/h</span>
+        <span class="label">LENGTH</span>
+        <span id="length" class="value">3</span>
       </div>
       <div class="hud-box">
         <span class="label">BEST</span>
@@ -24,19 +24,22 @@
     </header>
 
     <div class="canvas-container">
-      <canvas id="gameCanvas" width="380" height="580"></canvas>
+      <canvas id="gameCanvas" width="400" height="400"></canvas>
 
       <div id="overlay" class="overlay">
-        <h1 id="overlayTitle">TURBO DASH</h1>
-        <p id="overlayMsg">Dodge traffic! Use <strong>&larr; / &rarr;</strong> or <strong>A / D</strong> to steer.<br>Hold <strong>SPACE</strong> for Nitro Boost.</p>
-        <button id="startBtn" class="btn">START RACE</button>
+        <h1 id="overlayTitle">NEON SNAKE</h1>
+        <p id="overlayMsg">Eat apples to grow longer!<br>Use <strong>Arrow Keys</strong> or <strong>W A S D</strong> to move.</p>
+        <button id="startBtn" class="btn">START GAME</button>
       </div>
     </div>
 
-    <div class="touch-controls">
-      <button id="leftBtn" class="ctrl-btn">&larr;</button>
-      <button id="boostBtn" class="ctrl-btn boost">NITRO</button>
-      <button id="rightBtn" class="ctrl-btn">&rarr;</button>
+    <div class="dpad">
+      <button id="upBtn" class="ctrl-btn">&uarr;</button>
+      <div class="dpad-row">
+        <button id="leftBtn" class="ctrl-btn">&larr;</button>
+        <button id="downBtn" class="ctrl-btn">&darr;</button>
+        <button id="rightBtn" class="ctrl-btn">&rarr;</button>
+      </div>
     </div>
   </div>
 

@@ -2,191 +2,153 @@ const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
 const scoreEl = document.getElementById("score");
-const speedEl = document.getElementById("speed");
+const lengthEl = document.getElementById("length");
 const bestEl = document.getElementById("best");
 const overlay = document.getElementById("overlay");
 const overlayTitle = document.getElementById("overlayTitle");
 const overlayMsg = document.getElementById("overlayMsg");
 const startBtn = document.getElementById("startBtn");
 
-const LANES = [65, 145, 225, 305];
-const CAR_W = 44;
-const CAR_H = 78;
+const GRID = 20;
+const CELLS = canvas.width / GRID;
 
-let bestScore = Number(localStorage.getItem("turbo_dash_best") || 0);
+let bestScore = Number(localStorage.getItem("neon_snake_best") || 0);
 bestEl.textContent = bestScore;
 
-let running = false;
+let snake = [];
+let dir = { x: 1, y: 0 };
+let nextDir = { x: 1, y: 0 };
+let apple = { x: 14, y: 10 };
 let score = 0;
-let baseSpeed = 4;
-let roadOffset = 0;
-let enemies = [];
-let keys = { left: false, right: false, boost: false };
+let timer = null;
 
-const player = {
-  x: canvas.width / 2 - CAR_W / 2,
-  y: canvas.height - CAR_H - 22,
-  w: CAR_W,
-  h: CAR_H,
-  speedX: 6
-};
+function spawnApple() {
+  let pos;
+  do {
+    pos = {
+      x: Math.floor(Math.random() * CELLS),
+      y: Math.floor(Math.random() * CELLS)
+    };
+  } while (snake.some((s) => s.x === pos.x && s.y === pos.y));
+  apple = pos;
+}
 
 function resetGame() {
+  snake = [
+    { x: 8, y: 10 },
+    { x: 7, y: 10 },
+    { x: 6, y: 10 }
+  ];
+  dir = { x: 1, y: 0 };
+  nextDir = { x: 1, y: 0 };
   score = 0;
-  baseSpeed = 4.2;
-  enemies = [];
-  player.x = canvas.width / 2 - CAR_W / 2;
   scoreEl.textContent = "0";
+  lengthEl.textContent = snake.length;
+  spawnApple();
 }
 
-function spawnEnemy() {
-  const laneX = LANES[Math.floor(Math.random() * LANES.length)] - CAR_W / 2;
-  const colors = ["#ef4444", "#22c55e", "#f97316", "#a855f7", "#eab308"];
-  const color = colors[Math.floor(Math.random() * colors.length)];
-  enemies.push({
-    x: laneX,
-    y: -CAR_H - 10,
-    w: CAR_W,
-    h: CAR_H,
-    color,
-    speedOffset: Math.random() * 1.5
-  });
-}
-
-function drawCar(x, y, w, h, bodyColor, isPlayer = false) {
-  // Car body
-  ctx.fillStyle = bodyColor;
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, 10);
-  ctx.fill();
-
-  // Windshield
+function draw() {
   ctx.fillStyle = "#0f172a";
-  ctx.beginPath();
-  ctx.roundRect(x + 6, y + (isPlayer ? 16 : 42), w - 12, 18, 4);
-  ctx.fill();
-
-  // Headlights / Taillights
-  ctx.fillStyle = isPlayer ? "#fef08a" : "#fca5a5";
-  ctx.fillRect(x + 6, isPlayer ? y + 2 : y + h - 6, 9, 4);
-  ctx.fillRect(x + w - 15, isPlayer ? y + 2 : y + h - 6, 9, 4);
-}
-
-function drawRoad(currentSpeed) {
-  ctx.fillStyle = "#1e293b";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Side curbs
-  ctx.fillStyle = "#475569";
-  ctx.fillRect(0, 0, 14, canvas.height);
-  ctx.fillRect(canvas.width - 14, 0, 14, canvas.height);
-
-  // Dashed lane lines
-  roadOffset = (roadOffset + currentSpeed) % 48;
-  ctx.strokeStyle = "#cbd5e1";
-  ctx.lineWidth = 3;
-  ctx.setLineDash([24, 24]);
-  ctx.lineDashOffset = -roadOffset;
-
-  [105, 190, 275].forEach((lx) => {
+  // Subtle grid
+  ctx.strokeStyle = "rgba(51, 65, 85, 0.35)";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= CELLS; i++) {
     ctx.beginPath();
-    ctx.moveTo(lx, 0);
-    ctx.lineTo(lx, canvas.height);
+    ctx.moveTo(i * GRID, 0);
+    ctx.lineTo(i * GRID, canvas.height);
     ctx.stroke();
-  });
-  ctx.setLineDash([]);
-}
+    ctx.beginPath();
+    ctx.moveTo(0, i * GRID);
+    ctx.lineTo(canvas.width, i * GRID);
+    ctx.stroke();
+  }
 
-function collides(a, b) {
-  return (
-    a.x + 4 < b.x + b.w - 4 &&
-    a.x + a.w - 4 > b.x + 4 &&
-    a.y + 4 < b.y + b.h - 4 &&
-    a.y + a.h - 4 > b.y + 4
-  );
+  // Apple
+  ctx.fillStyle = "#ef4444";
+  ctx.beginPath();
+  ctx.arc(apple.x * GRID + GRID / 2, apple.y * GRID + GRID / 2, GRID / 2 - 2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Snake
+  snake.forEach((seg, idx) => {
+    ctx.fillStyle = idx === 0 ? "#4ade80" : "#16a34a";
+    ctx.beginPath();
+    ctx.roundRect(seg.x * GRID + 1, seg.y * GRID + 1, GRID - 2, GRID - 2, 5);
+    ctx.fill();
+  });
 }
 
 function gameOver() {
-  running = false;
+  clearInterval(timer);
+  timer = null;
   if (score > bestScore) {
     bestScore = score;
-    localStorage.setItem("turbo_dash_best", bestScore);
+    localStorage.setItem("neon_snake_best", bestScore);
     bestEl.textContent = bestScore;
   }
-  overlayTitle.textContent = "CRASHED!";
-  overlayMsg.innerHTML = `Final Score: <strong>${score}</strong><br>Best Score: <strong>${bestScore}</strong>`;
-  startBtn.textContent = "RACE AGAIN";
+  overlayTitle.textContent = "GAME OVER!";
+  overlayMsg.innerHTML = `Score: <strong>${score}</strong> &bull; Length: <strong>${snake.length}</strong><br>Best Score: <strong>${bestScore}</strong>`;
+  startBtn.textContent = "PLAY AGAIN";
   overlay.classList.remove("hidden");
 }
 
-function loop() {
-  if (!running) return;
+function step() {
+  dir = nextDir;
+  const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
 
-  const boostMult = keys.boost ? 1.65 : 1;
-  const currentSpeed = (baseSpeed + Math.min(score / 400, 6)) * boostMult;
-
-  if (keys.left) player.x -= player.speedX;
-  if (keys.right) player.x += player.speedX;
-  player.x = Math.max(18, Math.min(canvas.width - CAR_W - 18, player.x));
-
-  drawRoad(currentSpeed);
-  drawCar(player.x, player.y, player.w, player.h, "#38bdf8", true);
-
-  if (Math.random() < 0.025 + Math.min(score / 50000, 0.02)) {
-    const tooClose = enemies.some((e) => e.y < 110);
-    if (!tooClose) spawnEnemy();
+  // Wall or self collision
+  if (
+    head.x < 0 ||
+    head.x >= CELLS ||
+    head.y < 0 ||
+    head.y >= CELLS ||
+    snake.some((s) => s.x === head.x && s.y === head.y)
+  ) {
+    gameOver();
+    return;
   }
 
-  for (let i = enemies.length - 1; i >= 0; i--) {
-    const e = enemies[i];
-    e.y += currentSpeed * 0.8 + e.speedOffset;
-    drawCar(e.x, e.y, e.w, e.h, e.color, false);
+  snake.unshift(head);
 
-    if (collides(player, e)) {
-      gameOver();
-      return;
-    }
-
-    if (e.y > canvas.height + 20) {
-      enemies.splice(i, 1);
-      score += keys.boost ? 20 : 10;
-      scoreEl.textContent = score;
-    }
+  if (head.x === apple.x && head.y === apple.y) {
+    score += 10;
+    scoreEl.textContent = score;
+    lengthEl.textContent = snake.length;
+    spawnApple();
+  } else {
+    snake.pop();
   }
 
-  speedEl.textContent = `${Math.round(currentSpeed * 22)} km/h`;
-  requestAnimationFrame(loop);
+  draw();
+}
+
+function setDirection(x, y) {
+  if (x === -dir.x && y === -dir.y) return; // prevent 180-degree reversal
+  nextDir = { x, y };
 }
 
 startBtn.addEventListener("click", () => {
   resetGame();
   overlay.classList.add("hidden");
-  running = true;
-  requestAnimationFrame(loop);
+  draw();
+  if (timer) clearInterval(timer);
+  timer = setInterval(step, 110);
 });
 
 window.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") keys.left = true;
-  if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") keys.right = true;
-  if (e.key === " ") {
-    e.preventDefault();
-    keys.boost = true;
-  }
+  const k = e.key.toLowerCase();
+  if (e.key === "ArrowUp" || k === "w") { e.preventDefault(); setDirection(0, -1); }
+  if (e.key === "ArrowDown" || k === "s") { e.preventDefault(); setDirection(0, 1); }
+  if (e.key === "ArrowLeft" || k === "a") { e.preventDefault(); setDirection(-1, 0); }
+  if (e.key === "ArrowRight" || k === "d") { e.preventDefault(); setDirection(1, 0); }
 });
 
-window.addEventListener("keyup", (e) => {
-  if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") keys.left = false;
-  if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") keys.right = false;
-  if (e.key === " ") keys.boost = false;
-});
+document.getElementById("upBtn").addEventListener("click", () => setDirection(0, -1));
+document.getElementById("downBtn").addEventListener("click", () => setDirection(0, 1));
+document.getElementById("leftBtn").addEventListener("click", () => setDirection(-1, 0));
+document.getElementById("rightBtn").addEventListener("click", () => setDirection(1, 0));
 
-// Touch / button controls
-const bindBtn = (id, key) => {
-  const el = document.getElementById(id);
-  el.addEventListener("pointerdown", () => (keys[key] = true));
-  el.addEventListener("pointerup", () => (keys[key] = false));
-  el.addEventListener("pointerleave", () => (keys[key] = false));
-};
-bindBtn("leftBtn", "left");
-bindBtn("rightBtn", "right");
-bindBtn("boostBtn", "boost");
+resetGame();
+draw();
