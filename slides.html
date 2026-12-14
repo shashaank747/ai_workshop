@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tools &amp; App Build Workshop — 90-Minute Deck</title>
+  <style>
+    :root {
+      /* Anti-glare warm light palette for projectors */
+      --bg-canvas: #eef1f5;
+      --bg-card: #f8fafc;
+      --text-main: #1a2230;
+      --text-muted: #475569;
+      --accent-primary: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #ccfbf1;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fef3c7;
+      --accent-rose: #be123c;
+      --accent-rose-soft: #ffe4e6;
+      --border-subtle: #cbd5e1;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: #dce2ea;
+      z-index: 100;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-primary);
+      transition: width 0.25s ease;
+      width: 11.1%;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(28px, 4.5vh, 52px) clamp(36px, 5.5vw, 80px) 78px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(18px, 2.6vh, 30px);
+      background-color: var(--bg-canvas);
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .module-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-size: clamp(16px, 1.5vw, 21px);
+      font-weight: 700;
+    }
+
+    .time-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text-muted);
+      font-size: clamp(15px, 1.4vw, 19px);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(38px, 4.6vw, 66px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(32px, 3.6vw, 52px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-size: clamp(21px, 2.1vw, 30px);
+      color: var(--text-muted);
+      font-weight: 500;
+      max-width: 52ch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: clamp(22px, 3vh, 34px) clamp(24px, 2.6vw, 38px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card.highlight {
+      border-color: var(--accent-primary);
+    }
+
+    .card.warn {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(14px, 2vh, 22px);
+    }
+
+    .bullet-list li {
+      font-size: clamp(20px, 2vw, 29px);
+      color: var(--text-main);
+      padding-left: 34px;
+      position: relative;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      color: var(--accent-primary);
+      font-weight: 900;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.7vh, 18px);
+    }
+
+    .spec-list li {
+      font-size: clamp(19px, 1.85vw, 26px);
+      color: var(--text-main);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .spec-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-pill {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-pill strong {
+      display: block;
+      font-size: clamp(19px, 1.8vw, 25px);
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .step-pill span {
+      font-size: clamp(16px, 1.45vw, 20px);
+      color: var(--text-muted);
+    }
+
+    .note-strip {
+      background: var(--accent-amber-soft);
+      border-left: 6px solid var(--accent-amber);
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: clamp(18px, 1.65vw, 23px);
+      color: #78350f;
+      font-weight: 700;
+    }
+
+    .deck-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 62px;
+      padding: 0 clamp(24px, 4vw, 56px);
+      background: rgba(238, 241, 245, 0.94);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 90;
+    }
+
+    .footer-brand {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .slide-counter {
+      font-size: 17px;
+      font-weight: 700;
+      min-width: 64px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="deck">
+
+    <!-- SLIDE 1: Title -->
+    <section class="slide active">
+      <div class="badge-row">
+        <span class="module-badge">90-Minute Free AI Workshop</span>
+        <span class="time-badge">Zero Paid Tools &bull; Zero Frameworks</span>
+      </div>
+      <h1>AI Tools Basics &rarr;<br>Live Deployed App</h1>
+      <p class="subtitle">Learn the core concepts across Text, Image, Audio &amp; Video AI, then build and deploy your own <strong>All-in-One AI Studio</strong> to Vercel.</p>
+      <div class="pipeline">
+        <div class="step-pill">
+          <strong>0:00 – 0:10</strong>
+          <span>Module 1: AI Basics &amp; Key Safety</span>
+        </div>
+        <div class="step-pill">
+          <strong>0:10 – 0:50</strong>
+          <span>Modules 2–5: Free Tools Tour</span>
+        </div>
+        <div class="step-pill">
+          <strong>0:50 – 1:20</strong>
+          <span>Module 6: Build, Test &amp; Deploy</span>
+        </div>
+        <div class="step-pill">
+          <strong>1:20 – 1:30</strong>
+          <span>Live <code>.vercel.app</code> Showcase</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Module 1 -->
+    <section class="slide">
+      <div class="badge-row">
+        <span class="module-badge">Module 1 &bull; Basics &amp; Safety</span>
+        <span class="time-badge">0:00 – 0:10</span>
+      </div>
+      <h2>4 AI Types, Hallucinations &amp; API Key Rules</h2>
+      <div class="card">
+        <ul class="bullet-list">
+          <li><strong>4 Everyday Buckets:</strong> Text (Gemini/ChatGPT), Image (Ideogram/Designer), Audio (ElevenLabs/Clipchamp), Video (Canva/CapCut).</li>
+          <li><strong>Hallucinations:</strong> AI predicts likely words—it can invent wrong facts confidently, so always verify.</li>
+          <li><strong>Never Push API Keys to GitHub:</strong> Public repos are scanned in seconds by bots.</li>
+          <li><strong>Safe Pattern:</strong> Let users paste their free Gemini key into a browser input saved in <code>localStorage</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Module 2 -->
+    <section class="slide">
+      <div class="badge-row">
+        <span class="module-badge">Module 2 &bull; Text AI</span>
+        <span class="time-badge">0:10 – 0:20 &bull; Gemini / ChatGPT</span>
+      </div>
+      <h2>Structured Prompting: Role + Task + Format</h2>
+      <div class="card">
+        <ul class="bullet-list">
+          <li><strong>Skip Lazy Prompts:</strong> Vague requests (<em>"Write an ad"</em>) produce long, generic fluff.</li>
+          <li><strong>Use 3 Ingredients:</strong> <strong>Role</strong> (who AI acts as) + <strong>Task</strong> (exact goal) + <strong>Format</strong> (word count &amp; layout).</li>
+          <li><strong>Add Negative Rules:</strong> Explicitly tell AI what to skip (e.g., <em>"spoken lines only, no hashtags"</em>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Module 3 -->
+    <section class="slide">
+      <div class="badge-row">
+        <span class="module-badge">Module 3 &bull; Image AI</span>
+        <span class="time-badge">0:20 – 0:30 &bull; Ideogram / MS Designer</span>
+      </div>
+      <h2>Visual Prompting Basics</h2>
+      <div class="card">
+        <ul class="bullet-list">
+          <li><strong>4-Part Formula:</strong> <strong>Subject</strong> + <strong>Style</strong> + <strong>Colors</strong> + <strong>Aspect Ratio</strong>.</li>
+          <li><strong>Match the Screen:</strong> Pick <code>9:16</code> for Reels/Shorts, <code>1:1</code> for feeds, or <code>16:9</code> for slides.</li>
+          <li><strong>Keep Text Clean:</strong> Add <em>"no text, no words"</em> so AI doesn't draw misspelled letters.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Module 4 -->
+    <section class="slide">
+      <div class="badge-row">
+        <span class="module-badge">Module 4 &bull; Audio AI</span>
+        <span class="time-badge">0:30 – 0:40 &bull; ElevenLabs / Clipchamp</span>
+      </div>
+      <h2>Text-to-Speech Pacing Without Pro Tools</h2>
+      <div class="card">
+        <ul class="bullet-list">
+          <li><strong>Punctuation = Pacing:</strong> Use <code>,</code> for short breaths, <code>.</code> for full stops, and <code>...</code> for dramatic pauses.</li>
+          <li><strong>Spell Out Symbols:</strong> Write <code>three dollars</code> instead of <code>$3</code> so voices read smoothly.</li>
+          <li><strong>Zero-Limit Backup:</strong> If ElevenLabs hits a lab Wi-Fi limit, switch right to Clipchamp Text-to-Speech.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Module 5 -->
+    <section class="slide">
+      <div class="badge-row">
+        <span class="module-badge">Module 5 &bull; Video Assembly</span>
+        <span class="time-badge">0:40 – 0:50 &bull; Canva / CapCut</span>
+      </div>
+      <h2>Auto-Assembling a 10–15s Video</h2>
+      <div class="card">
+        <ul class="bullet-list">
+          <li><strong>3-Scene Storyboard:</strong> Split into Hook (0–5s), Product (5–10s), and Call to Action (10–15s).</li>
+          <li><strong>Bring Stills to Life:</strong> Add a gentle zoom animation and bold 3-word captions over your AI image.</li>
+          <li><strong>Free Canvas Only:</strong> Start from a blank <code>9:16</code> Mobile Video—skip Crown/Pro templates before exporting MP4.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Module 6 - 5-Bullet Feature & API Spec -->
+    <section class="slide">
+      <div class="badge-row">
+        <span class="module-badge">Module 6 &bull; Student Build</span>
+        <span class="time-badge">0:50 – 1:20 &bull; Write Your Own Prompts</span>
+      </div>
+      <h2>All-in-One AI Studio: 5-Bullet Feature &amp; API Spec</h2>
+      <div class="card highlight">
+        <ul class="spec-list">
+          <li><span class="spec-num">1</span><span>Pure HTML, CSS, and vanilla JavaScript (no Node/build step for instant Vercel deploy)</span></li>
+          <li><span class="spec-num">2</span><span>Browser Speech-to-Text (<code>Web Speech API</code>) + free Google Gemini API key via <code>localStorage</code> input</span></li>
+          <li><span class="spec-num">3</span><span>Image generation via <code>Pollinations.ai</code> URL endpoint (zero API key required)</span></li>
+          <li><span class="spec-num">4</span><span>Voiceover via browser <code>speechSynthesis</code> API</span></li>
+          <li><span class="spec-num">5</span><span>HTML5 <code>&lt;canvas&gt;</code> + <code>MediaRecorder</code> <code>.webm</code> video export &rarr; GitHub &rarr; Vercel deploy</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Module 6 - Playwright MCP & Vercel Deploy -->
+    <section class="slide">
+      <div class="badge-row">
+        <span class="module-badge">Module 6 &bull; Test &amp; Ship</span>
+        <span class="time-badge">1:12 – 1:20</span>
+      </div>
+      <h2>Test Locally with Playwright MCP, Then Deploy</h2>
+      <div class="card">
+        <ul class="bullet-list">
+          <li><strong>Check Console Errors:</strong> Inspect the live page to verify zero uncaught JavaScript errors.</li>
+          <li><strong>Verify UI &amp; Images:</strong> Test input/generation and confirm <code>Pollinations.ai</code> images actually load.</li>
+          <li><strong>Ship Safely:</strong> Confirm zero API keys in code &rarr; push to GitHub &rarr; deploy on Vercel (Framework: <code>Other</code>).</li>
+        </ul>
+      </div>
+      <div class="note-strip">For <code>&lt;canvas&gt;</code> recording, set <code>img.crossOrigin = "anonymous"</code> before drawing the Pollinations image!</div>
+    </section>
+
+    <!-- SLIDE 9: Showcase -->
+    <section class="slide">
+      <div class="badge-row">
+        <span class="module-badge">Showcase &amp; Wrap-Up</span>
+        <span class="time-badge">1:20 – 1:30</span>
+      </div>
+      <h2>Live <code>.vercel.app</code> Showcase</h2>
+      <div class="card">
+        <ul class="bullet-list">
+          <li><strong>Drop Your Link:</strong> Share your live <code>.vercel.app</code> URL in the workshop chat right now.</li>
+          <li><strong>Live Testing:</strong> We'll open 3–4 student apps on the projector and test voice, Gemini text, images, and export.</li>
+          <li><strong>Keep Shipping:</strong> Structured prompts + zero-secret architecture let you build real AI apps for free.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="deck-footer">
+    <div class="footer-brand">AI Tools Workshop &bull; Use &larr; / &rarr; arrow keys to navigate</div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous slide">&larr; Prev</button>
+      <span class="slide-counter" id="slideCounter">1 / 9</span>
+      <button class="nav-btn" id="nextBtn" aria-label="Next slide">Next &rarr;</button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('slideCounter');
+      const progressFill = document.getElementById('progressFill');
+      let current = 0;
+
+      function render(index) {
+        current = Math.max(0, Math.min(total - 1, index));
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        counter.textContent = (current + 1) + ' / ' + total;
+        progressFill.style.width = (((current + 1) / total) * 100) + '%';
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+      }
+
+      prevBtn.addEventListener('click', () => render(current - 1));
+      nextBtn.addEventListener('click', () => render(current + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+          e.preventDefault();
+          render(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          render(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          render(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          render(total - 1);
+        }
+      });
+
+      render(0);
+    })();
+  </script>
+</body>
+</html>
