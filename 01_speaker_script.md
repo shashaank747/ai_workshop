@@ -1,6 +1,6 @@
 # 90-Minute AI Tools & App Build Workshop — Co-Instructor Speaker Script
 
-**Format:** 90-minute introductory workshop for college students (NICT Computer Education) covering **only the basics** of `KN1 AI Tools Mastery.pdf` using **100% free tools**, culminating in each student independently building and deploying a web app in **Antigravity → GitHub → Vercel**.
+**Format:** 90-minute introductory workshop for college students covering **only the basics** of `KN1 AI Tools Mastery.pdf` using **100% free tools**, culminating in each student independently building and deploying a web app in **Antigravity → GitHub → Vercel**.
 
 - **Presenter 1 (You — Gemini & ChatGPT):** Runs live demos on **Google Gemini** and **ChatGPT**, plus the **Ask Gemini** browser sidebar JD hack.
 - **Presenter 2 (Colleague — Claude & Antigravity):** Runs the **same tasks on Claude** side-by-side so students can compare all 3 major AI tools, and leads the **Antigravity** build & deployment.
