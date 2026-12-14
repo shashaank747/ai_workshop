@@ -24,11 +24,29 @@
     </header>
 
     <div class="canvas-container">
-      <canvas id="gameCanvas" width="400" height="400"></canvas>
+      <canvas id="gameCanvas" width="800" height="440"></canvas>
 
       <div id="overlay" class="overlay">
         <h1 id="overlayTitle">NEON SNAKE</h1>
         <p id="overlayMsg">Eat apples to grow longer!<br>Use <strong>Arrow Keys</strong> or <strong>W A S D</strong> to move.</p>
+        <div class="color-picker">
+          <span class="color-label">Snake Color:</span>
+          <div class="color-options">
+            <button class="color-dot active" data-head="#4ade80" data-body="#16a34a" style="background:#22c55e" title="Green"></button>
+            <button class="color-dot" data-head="#60a5fa" data-body="#2563eb" style="background:#3b82f6" title="Blue"></button>
+            <button class="color-dot" data-head="#c084fc" data-body="#9333ea" style="background:#a855f7" title="Purple"></button>
+            <button class="color-dot" data-head="#fde047" data-body="#ca8a04" style="background:#eab308" title="Gold"></button>
+          </div>
+        </div>
+        <div class="color-picker">
+          <span class="color-label">Season:</span>
+          <div class="season-options">
+            <button class="season-btn active" data-season="spring">Spring</button>
+            <button class="season-btn" data-season="summer">Summer</button>
+            <button class="season-btn" data-season="autumn">Autumn</button>
+            <button class="season-btn" data-season="winter">Winter</button>
+          </div>
+        </div>
         <button id="startBtn" class="btn">START GAME</button>
       </div>
     </div>

@@ -4,15 +4,16 @@
   padding: 0;
 }
 
-body {
+html, body {
+  height: 100vh;
+  overflow: hidden;
   background: radial-gradient(circle at top, #0f172a, #020617);
   color: #f8fafc;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 10px 16px;
 }
 
 .game-wrapper {
@@ -21,7 +22,7 @@ body {
   align-items: center;
   gap: 12px;
   width: 100%;
-  max-width: 420px;
+  max-width: 96vw;
 }
 
 .hud {
@@ -54,6 +55,7 @@ body {
 
 .canvas-container {
   position: relative;
+  width: 100%;
   border-radius: 14px;
   overflow: hidden;
   border: 3px solid #334155;
@@ -62,6 +64,9 @@ body {
 
 canvas {
   display: block;
+  width: 100%;
+  max-height: calc(100vh - 185px);
+  object-fit: contain;
   background: #0f172a;
 }
 
@@ -137,4 +142,65 @@ canvas {
 
 .ctrl-btn:active {
   transform: scale(0.95);
+}
+
+.color-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-label {
+  font-size: 13px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.color-options {
+  display: flex;
+  gap: 10px;
+}
+
+.color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.color-dot:hover {
+  transform: scale(1.12);
+}
+
+.color-dot.active {
+  border-color: #ffffff;
+  transform: scale(1.15);
+}
+
+.season-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.season-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.season-btn.active {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
 }
