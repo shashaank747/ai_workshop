@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turbo Dash — Racecar Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <header class="hud">
+      <div class="hud-box">
+        <span class="label">SCORE</span>
+        <span id="score" class="value">0</span>
+      </div>
+      <div class="hud-box">
+        <span class="label">SPEED</span>
+        <span id="speed" class="value">60 km/h</span>
+      </div>
+      <div class="hud-box">
+        <span class="label">BEST</span>
+        <span id="best" class="value">0</span>
+      </div>
+    </header>
+
+    <div class="canvas-container">
+      <canvas id="gameCanvas" width="380" height="580"></canvas>
+
+      <div id="overlay" class="overlay">
+        <h1 id="overlayTitle">TURBO DASH</h1>
+        <p id="overlayMsg">Dodge traffic! Use <strong>&larr; / &rarr;</strong> or <strong>A / D</strong> to steer.<br>Hold <strong>SPACE</strong> for Nitro Boost.</p>
+        <button id="startBtn" class="btn">START RACE</button>
+      </div>
+    </div>
+
+    <div class="touch-controls">
+      <button id="leftBtn" class="ctrl-btn">&larr;</button>
+      <button id="boostBtn" class="ctrl-btn boost">NITRO</button>
+      <button id="rightBtn" class="ctrl-btn">&rarr;</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
