@@ -11,7 +11,7 @@ apiKeyInput.value = localStorage.getItem("gemini_api_key") || "";
 
 saveKeyBtn.addEventListener("click", () => {
   localStorage.setItem("gemini_api_key", apiKeyInput.value.trim());
-  statusEl.textContent = "API key saved in localStorage.";
+  statusEl.textContent = "Gemini API key saved in localStorage.";
 });
 
 function getKey() {
@@ -88,46 +88,29 @@ micBtn.addEventListener("click", async () => {
   }
 });
 
-// 2. Image Generation via Gemini API
-genBtn.addEventListener("click", async () => {
-  const key = getKey();
+// 2. Free Image Generation via Pollinations.ai (Zero Credits / Zero 402)
+genBtn.addEventListener("click", () => {
   const prompt = promptInput.value.trim();
-  if (!key || !prompt) {
-    if (!prompt) statusEl.textContent = "Please enter or record a prompt!";
+  if (!prompt) {
+    statusEl.textContent = "Please enter or record a prompt!";
     return;
   }
 
-  statusEl.textContent = "Generating image with Gemini...";
+  const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1024&height=1024&seed=${Math.floor(Math.random() * 100000)}&nologo=true`;
+  statusEl.textContent = "Generating image... please wait a few seconds.";
   resultImg.classList.add("hidden");
   downloadLink.classList.add("hidden");
 
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${encodeURIComponent(key)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
-        })
-      }
-    );
-    const data = await res.json();
-    const parts = data?.candidates?.[0]?.content?.parts || [];
-    const imgPart = parts.find((p) => p.inlineData?.data);
+  resultImg.onload = () => {
+    resultImg.classList.remove("hidden");
+    downloadLink.href = url;
+    downloadLink.classList.remove("hidden");
+    statusEl.textContent = "Done!";
+  };
 
-    if (imgPart) {
-      const dataUrl = `data:${imgPart.inlineData.mimeType || "image/png"};base64,${imgPart.inlineData.data}`;
-      resultImg.src = dataUrl;
-      resultImg.classList.remove("hidden");
-      downloadLink.href = dataUrl;
-      downloadLink.classList.remove("hidden");
-      statusEl.textContent = "Done!";
-    } else {
-      statusEl.textContent = data?.error?.message || "No image returned by Gemini.";
-    }
-  } catch (err) {
-    statusEl.textContent = "Error: " + err.message;
-  }
+  resultImg.onerror = () => {
+    statusEl.textContent = "Could not load image—wait ~45s and try again.";
+  };
+
+  resultImg.src = url;
 });
