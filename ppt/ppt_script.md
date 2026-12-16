@@ -1,6 +1,6 @@
 # Detailed PowerPoint (PPT) Script & Slide-by-Slide Guide
 
-Based on all workshop materials (`pdfs/module-wise_syllabus.pdf`, `pdfs/notes.pdf`, `pdfs/cheat_sheet.pdf`, `excel-browser-workflow/excel_ai_workflow.md`, and `antigravity-projects/`).
+Based on all workshop materials (`pdfs/module-wise_syllabus.pdf`, `pdfs/notes.pdf`, `pdfs/cheat_sheet.pdf`, and `antigravity-projects/`).
 
 ---
 
