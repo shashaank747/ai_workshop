@@ -135,3 +135,21 @@ Based on all workshop materials (`pdfs/module-wise_syllabus.pdf`, `pdfs/notes.pd
 - **On Slide:**
   - Drop your live `.vercel.app` link in the class group!
   - Keep building, always fact-check AI, and never expose private data or API keys.
+
+---
+
+## Slide 16: Live Judging Challenge — Individual Data Dashboard Web App
+- **On Slide:**
+  - **Goal:** Each student individually builds and deploys a live **Data Dashboard Web App** in 15 minutes:
+    1. **Generate & Clean Data:** Use Gemini/ChatGPT to create a clean CSV dataset (e.g., sales, attendance, expenses).
+    2. **Connect Data:** Upload the CSV to **Supabase** (or load it directly in Antigravity).
+    3. **Build Dashboard in Antigravity:** Prompt Antigravity to build KPI cards, filters, and charts.
+    4. **Ship Live:** Push to your personal **GitHub** repo → deploy on **Vercel** → share `.vercel.app` link.
+- **5–6 Ready-to-Assign Topics (Pick One):**
+  1. **College Fest / Event Expense & Registration Dashboard**
+  2. **Student Attendance & Marks Tracker (75% Eligibility Alert)**
+  3. **E-Commerce / Cafe Sales & Top-Product Dashboard**
+  4. **Personal / Hostel Monthly Expense & Budget Tracker**
+  5. **Fitness / Study Habit & Pomodoro Streak Dashboard**
+  6. **Job / Internship Application Tracker**
+- **Quick Judging Rubric (10 pts):** Works Live (4) • Customizations/Filters (3) • UI Clarity (2) • Zero Secrets Exposed (1).
