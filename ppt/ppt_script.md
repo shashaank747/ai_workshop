@@ -14,16 +14,28 @@ Based on all workshop materials (`pdfs/module-wise_syllabus.pdf`, `pdfs/notes.pd
 
 ## Slide 2: Today's Roadmap
 - **On Slide:**
-  1. How AI Works & Safety Rules
-  2. Free AI Tools Tour + Fun Gemini Demo
-  3. 3 Prompting Techniques (Golden Rules, Meta-Prompting, Reverse Engineering)
-  4. AI + Excel & Google Sheets (Free Browser Workflow)
-  5. Build & Deploy in Antigravity → GitHub → Vercel
-  6. Bonus Career Hack: "Ask Gemini" Sidebar + Resume Memory
+  1. Why AI Matters in the IT Industry & Current Requirements
+  2. How AI Works & Safety Rules
+  3. Free AI Tools Tour + Fun Gemini Demo
+  4. 3 Prompting Techniques (Golden Rules, Meta-Prompting, Reverse Engineering)
+  5. AI + Excel & Google Sheets (Free Browser Workflow)
+  6. Build & Deploy in Antigravity → GitHub → Vercel
+  7. Bonus Career Hack: "Ask Gemini" Sidebar + Resume Memory
 
 ---
 
-## Slide 3: How AI Actually Works
+## Slide 3: Why AI Matters in IT & Current Industry Requirements
+- **On Slide:**
+  - **Why IT Teams Use AI Daily:** Faster coding & debugging, automated SQL/Excel analysis, quicker UI prototyping, and higher delivery speed.
+  - **What Companies Expect Today:**
+    - **Data Analytics:** AI-assisted data cleaning, formulas, SQL queries, and dashboard storytelling.
+    - **Full Stack (Python / Java):** AI-assisted feature building, testing, and debugging—*without* blindly copy-pasting.
+    - **Non-Negotiable Habits:** Tool selection, hallucination verification, and zero secret/API key leaks.
+  - **Bottom Line:** *"AI won't replace developers or analysts—people who know how to use AI effectively will."*
+
+---
+
+## Slide 4: How AI Actually Works
 - **On Slide:**
   - **"Explain India" Analogy:** AI doesn't think like a human—it synthesizes patterns from massive web-scale training data.
   - **The 99.9999% Proof:** Ask AI for *"a person writing with a pen"* → it almost always draws a **right-handed** writer.
