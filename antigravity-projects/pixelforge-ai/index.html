@@ -12,7 +12,7 @@
   <main class="container">
     <header>
       <h1>PixelForge AI</h1>
-      <p>Free AI Image Generator (No API Key Required &bull; Powered by Pollinations.ai)</p>
+      <p>Free AI Image Generator (No API Key Required)</p>
     </header>
 
     <section class="card">
@@ -20,6 +20,16 @@
         placeholder="Describe the image you want (e.g., cyberpunk college campus at sunset, neon lights)..."></textarea>
 
       <div class="controls-row">
+        <label>
+          AI Engine:
+          <select id="providerSelect">
+            <option value="pollinations">Pollinations.ai (Default)</option>
+            <option value="pollinations-turbo">Pollinations Turbo (Fast)</option>
+            <option value="pollinations-flux">Pollinations Flux (HD)</option>
+            <option value="aihorde">AI Horde</option>
+          </select>
+        </label>
+
         <label>
           Style:
           <select id="styleSelect">

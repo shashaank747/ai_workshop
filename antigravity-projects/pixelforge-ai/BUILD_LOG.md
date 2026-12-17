@@ -22,5 +22,27 @@ Use this log during the workshop to show students how to build and refine an **A
 
 ---
 
+## Step 4: Switch AI Backend to AI Horde (`aihorde.net`)
+- **Change Requested:** *"Change the overall AI of PixelForge AI."*
+- **What Changed:**
+  - Replaced `Pollinations.ai` with **AI Horde** (`https://aihorde.net/api/v2/generate/async`) using its official free anonymous key (`0000000000`), with live queue-position polling.
+
+---
+
+## Step 5: Provider Dropdown (Pollinations.ai & AI Horde)
+- **Change Requested:** *"Put a dropdown to choose between Pollinations AI and AI Horde."*
+- **What Changed:**
+  - Added an **AI Engine** dropdown in `index.html` (`Pollinations.ai` and `AI Horde`).
+  - Updated `script.js` to support both engines seamlessly (with the 45s cooldown for Pollinations.ai and queue polling for AI Horde).
+
+---
+
+## Step 6: More Zero-Sign-Up AI Engines
+- **Change Requested:** *"Add more 100% free, no sign-up AI options."*
+- **What Changed:**
+  - Added **Pollinations Turbo (Fast)** and **Pollinations Flux (HD)** to the AI Engine dropdown in `index.html` and `script.js`.
+
+---
+
 ## Next Changes (Live in Class)
 *(Log each prompt/change here as you build it—e.g., aspect ratio selector, style presets, download image button, or loading spinner.)*
