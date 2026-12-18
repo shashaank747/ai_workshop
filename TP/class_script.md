@@ -71,6 +71,7 @@
 1. **The Challenge (Slide 16):**
    - Each student picks one of the **6 topics** and builds individually:
      1. **Generate Data** from Antigravity/AI → clean in **Excel** → build a **Power BI** dashboard.
+        - **Reverse Engineering Tip (Highlight This!):** Students can search the web for any graph/chart they like, **copy the image**, and paste it into **ChatGPT, Gemini, or Claude**—then ask: *"How do I make this specific graph in Power BI?"* The AI gives step-by-step instructions, and students build it right in their dashboard!
      2. **Build a Website** in Antigravity → connect **Supabase** or **NeonDB**.
      3. **Push to Personal GitHub** (paste repo URL into Antigravity) → **Deploy on Vercel**.
 2. **Live Verification (How to Confirm Everyone Built It):**

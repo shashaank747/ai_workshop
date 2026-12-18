@@ -8,23 +8,33 @@ const resultImg = document.getElementById("resultImg");
 const downloadLink = document.getElementById("downloadLink");
 
 let cooldownTimer = null;
+let cooldownRemaining = 0;
+
+function updateCooldownUI() {
+  if (cooldownRemaining > 0 && providerSelect.value.startsWith("pollinations")) {
+    genBtn.disabled = true;
+    genBtn.textContent = `Wait ${cooldownRemaining}s`;
+  } else {
+    genBtn.disabled = false;
+    genBtn.textContent = "Generate Image";
+  }
+}
+
+providerSelect.addEventListener("change", updateCooldownUI);
 
 function startCooldown(seconds = 45) {
   if (cooldownTimer) clearInterval(cooldownTimer);
-  let remaining = seconds;
-  genBtn.disabled = true;
-  genBtn.textContent = `Wait ${remaining}s`;
+  cooldownRemaining = seconds;
+  updateCooldownUI();
 
   cooldownTimer = setInterval(() => {
-    remaining -= 1;
-    if (remaining <= 0) {
+    cooldownRemaining -= 1;
+    if (cooldownRemaining <= 0) {
       clearInterval(cooldownTimer);
       cooldownTimer = null;
-      genBtn.disabled = false;
-      genBtn.textContent = "Generate Image";
-    } else {
-      genBtn.textContent = `Wait ${remaining}s`;
+      cooldownRemaining = 0;
     }
+    updateCooldownUI();
   }, 1000);
 }
 
